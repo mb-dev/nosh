@@ -224,8 +224,12 @@ public struct Place: Identifiable, Equatable, Sendable {
     }
 
     public func matches(_ search: String) -> Bool {
-        let everything = ([name, area, address, notes] + cuisine).compactMap { $0 }.joined(separator: "\n")
-            + visits.flatMap { $0.dishes.map { "\n" + $0.name } + [$0.notes.map { "\n" + $0 } ?? ""] }.joined()
+        var texts: [String] = [name, area ?? "", address ?? "", notes] + cuisine
+        for visit in visits {
+            texts += visit.dishes.map(\.name)
+            texts.append(visit.notes ?? "")
+        }
+        let everything = texts.joined(separator: "\n")
         return search.split(separator: " ").allSatisfy { everything.localizedStandardContains($0) }
     }
 }

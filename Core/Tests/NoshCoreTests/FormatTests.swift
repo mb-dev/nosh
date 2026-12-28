@@ -207,6 +207,12 @@ private func visit(_ json: [String: Any]) -> Visit {
         #expect(Match.sure("Velk", at: nil, near: far.coordinate, in: [far, here]) == far)
         #expect(Match.sure("Tamsin", at: nil, near: spot, in: [PlaceDetails(name: "Tamsin", coordinate: spot), PlaceDetails(name: "Tamsin", coordinate: spot)]) == nil)
     }
+    @Test func searchLooksEverywhere() {
+        let text = "---\nname: Copper Fig\nsuburb: North Beach\ncuisine:\n  - Greek\n---\n## Notes\n\nGood for a group.\n\n## Visits\n\n### 2026-05-01\n\n**Food:** ★★★☆☆\n- **Lamb flatbread** ★★★☆☆\n\nCame early.\n"
+        let place = Place(path: "Restaurants/Copper Fig.md", file: PlaceFile(text: text))
+        for search in ["fig", "beach greek", "GROUP", "flatbread copper", "came early", ""] { #expect(place.matches(search), "\(search)") }
+        #expect(!place.matches("fig sushi"))
+    }
     @Test func connectionDetails() {
         #expect(ServerSettings(address: "mac.example.ts.net:8798", token: " t ")?.url.absoluteString == "https://mac.example.ts.net:8798")
         #expect(ServerSettings(address: "http://mac:1", token: "t") == nil)
