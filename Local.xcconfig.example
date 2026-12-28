@@ -1,0 +1,4 @@
+// Copy to Local.xcconfig to run Nosh on your own iPhone.
+// The team ID is under Membership details at developer.apple.com, or choose the team in Xcode.
+DEVELOPMENT_TEAM = YOURTEAMID
+APP_BUNDLE_ID = com.example.nosh

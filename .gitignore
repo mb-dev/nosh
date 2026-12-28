@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+__pycache__/
+node_modules/
+Local.xcconfig
+.env
+*.p8

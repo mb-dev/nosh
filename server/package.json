@@ -1,0 +1,7 @@
+{
+  "name": "nosh-server-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "qrcode": "1.5.4" }
+}

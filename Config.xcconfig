@@ -1,0 +1,5 @@
+// Put your own values in Local.xcconfig, which git ignores (see Local.xcconfig.example).
+APP_BUNDLE_ID = com.moshechen.nosh
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
