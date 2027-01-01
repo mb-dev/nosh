@@ -73,7 +73,7 @@ NOSH_VAULT="$HOME/Restaurants" server/install.sh      # again after an update; "
 server/pair-link.sh                                   # --new replaces the link
 ```
 
-`install.sh` sets up login services with launchd and adds two paths to `tailscale serve` on port 8798: the token-protected sync API and the pairing page. Restauranteer's own web pages have no login, so they stay on the Mac at http://127.0.0.1:8798. The token is created in `~/.config/nosh/server.env`, and the log is `~/Library/Logs/nosh-server.log`. The services run from this folder, so keep it in place.
+`install.sh` sets up login services with launchd and adds two paths to `tailscale serve` on port 8798: the token-protected sync API and the pairing page. Restauranteer's own web pages have no login, so they stay on the Mac at http://127.0.0.1:18788. Set `NOSH_PORT` when running `install.sh` to use another local port; the address on the phone stays the same. The token is created in `~/.config/nosh/server.env`, and the log is `~/Library/Logs/nosh-server.log`. The services run from this folder, so keep it in place.
 
 Tap the pairing link on the iPhone, or open it on a computer and scan the code with the iPhone's camera. It works until you replace it, and anyone who has it and is on your tailnet can connect, so treat it like a password.
 

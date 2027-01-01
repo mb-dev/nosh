@@ -17,7 +17,11 @@ VAULT="${NOSH_VAULT:-$HOME/workspace/nosh-vault}"
 CONFIG="$HOME/.config/nosh/server.env"
 STATE="$HOME/Library/Application Support/nosh-server"
 LOG="$HOME/Library/Logs/nosh-server.log"
-PORT=8798
+# The address phones use is $HTTPS_PORT on the tailnet. The server itself listens
+# on $PORT, on this Mac only; the two differ so the outside number stays free
+# here for other programs.
+HTTPS_PORT=8798
+PORT="${NOSH_PORT:-18788}"
 
 PAIR_LABEL="com.moshechen.nosh-pair"
 PAIR_PLIST="$HOME/Library/LaunchAgents/$PAIR_LABEL.plist"
@@ -29,8 +33,8 @@ launchctl bootout "gui/$(id -u)/$PAIR_LABEL" 2>/dev/null || true
 
 if [ "${1:-}" = "uninstall" ]; then
     rm -f "$PLIST" "$PAIR_PLIST"
-    tailscale serve --https="$PORT" --set-path=/api/sync off 2>/dev/null || true
-    tailscale serve --https="$PORT" --set-path=/pair off 2>/dev/null || true
+    tailscale serve --https="$HTTPS_PORT" --set-path=/api/sync off 2>/dev/null || true
+    tailscale serve --https="$HTTPS_PORT" --set-path=/pair off 2>/dev/null || true
     echo "Removed $LABEL. The restaurants in $VAULT and the token were left in place."
     exit 0
 fi
@@ -110,8 +114,8 @@ launchctl bootstrap "gui/$(id -u)" "$PAIR_PLIST"
 # Tailscale remembers this (--bg) across restarts. Only the token-protected
 # path and the pairing page are offered; Restauranteer's own web pages, which
 # have no login, stay on this Mac.
-tailscale serve --bg --https="$PORT" --set-path=/api/sync "http://127.0.0.1:$PORT/api/sync" >/dev/null
-tailscale serve --bg --https="$PORT" --set-path=/pair "http://127.0.0.1:$PAIR_PORT/pair" >/dev/null
+tailscale serve --bg --https="$HTTPS_PORT" --set-path=/api/sync "http://127.0.0.1:$PORT/api/sync" >/dev/null
+tailscale serve --bg --https="$HTTPS_PORT" --set-path=/pair "http://127.0.0.1:$PAIR_PORT/pair" >/dev/null
 
 for _ in 1 2 3 4 5 6 7 8 9 10; do
     if curl -fsS -m 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
